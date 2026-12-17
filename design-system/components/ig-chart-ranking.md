@@ -56,7 +56,7 @@ El valor se coloca a ocho píxeles del extremo de la barra, centrado verticalmen
 Los negativos lo sitúan a la izquierda de su extremo; positivos y ceros, a la derecha.
 Se reserva espacio lateral para los valores según su ancho de texto, sin columnas fijas.
 La escala incluye cero: los negativos crecen a la izquierda de `ig-chart__ranking-zero`.
-Las barras miden veinte píxeles de alto; el amarillo de `highlight` lleva borde.
+Las barras miden veinte píxeles de alto; el relleno de `highlight` lleva borde.
 `negative` aplica el token rojo; la posición y el signo del valor comunican también el saldo.
 Los ceros conservan etiqueta y valor aunque su barra tenga longitud nula.
 

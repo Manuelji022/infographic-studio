@@ -35,7 +35,7 @@
 }
 
 .current {
-  color: var(--ds-accent);
+  color: var(--ds-accent-text);
   font-weight: 600;
 }
 

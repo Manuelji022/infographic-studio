@@ -5,7 +5,7 @@ import styles from "./Text.module.css";
 export type TextVariant =
   | "display"
   | "heading"
-  | "subheading-serif"
+  | "subheading"
   | "subheading-sans"
   | "title"
   | "body"

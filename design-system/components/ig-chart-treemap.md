@@ -64,7 +64,7 @@ Salida abreviada de `renderChart(spec, { locale: "es" })`:
 - El color corresponde al tono del grupo. `highlight` destaca el item y aplica
   `highlight-soft` a sus hermanos solo si el tono del grupo es `highlight`. En grupos de
   datos, las hermanas conservan el tono del grupo. `negative` prevalece sobre ese tono.
-  Los rellenos amarillos de menos de ocho píxeles se sustituyen por el tono neutro.
+  Los rellenos destacados de menos de ocho píxeles se sustituyen por el tono neutro.
 - Sin grupos se emplean las seis series por orden original y después el tono neutro.
   Los items sin grupo forman un grupo implícito al final del reparto.
 - El orden de grupos e items es descendente por valor, con empates estables.

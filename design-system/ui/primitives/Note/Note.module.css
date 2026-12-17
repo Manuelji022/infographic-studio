@@ -7,12 +7,8 @@
   gap: var(--ds-spacing-12);
   box-sizing: border-box;
   border: 1px solid var(--note-border);
-  border-radius: var(--ds-radius-lg);
   color: var(--note-text);
-  font-family: var(--ds-type-ui-sm-family);
-  font-size: var(--ds-type-ui-sm-size);
   font-weight: var(--ds-type-ui-sm-weight);
-  line-height: var(--ds-type-ui-sm-leading);
 }
 
 .default {
@@ -83,27 +79,25 @@
   align-self: center;
 }
 
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .note {
-    border-radius: var(--ds-paper-radius-lg);
-    font-family: var(--ds-type-ui-family);
-    font-size: var(--ds-type-ui-size);
-    line-height: var(--ds-type-ui-leading);
-  }
+.note {
+  border-radius: var(--ds-radius-md);
+  font-family: var(--ds-type-ui-family);
+  font-size: var(--ds-type-ui-size);
+  line-height: var(--ds-type-ui-leading);
+}
 
-  :scope .fill {
-    --note-fill: var(--ds-control);
-  }
+.fill {
+  --note-fill: var(--ds-control);
+}
 
-  :scope .fill.secondary {
-    --note-fill: var(--ds-surface-deep);
-  }
+.fill.secondary {
+  --note-fill: var(--ds-surface-deep);
+}
 
-  :scope .fill.success,
-  :scope .fill.warning,
-  :scope .fill.error {
-    --note-fill: var(--note-tone);
-  }
+.fill.success,
+.fill.warning,
+.fill.error {
+  --note-fill: var(--note-tone);
 }
 
 @media (max-width: 480px) {

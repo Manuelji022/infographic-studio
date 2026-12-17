@@ -28,27 +28,27 @@
   },
   "component": {
     "radius-card": {
-      "$value": "{radius.3xl}",
+      "$value": "{radius.10}",
       "$type": "dimension",
       "$description": "Card corner radius."
     },
     "radius-button-outlined": {
-      "$value": "{radius.xl}",
+      "$value": "{radius.md}",
       "$type": "dimension",
       "$description": "Outlined button radius."
     },
     "radius-button-filled-bottom": {
-      "$value": "{radius.lg}",
+      "$value": "{radius.md}",
       "$type": "dimension",
       "$description": "Filled button lower radius."
     },
     "radius-button-filled-top": {
-      "$value": "{radius.none}",
+      "$value": "{radius.md}",
       "$type": "dimension",
       "$description": "Filled button upper radius."
     },
     "radius-badge": {
-      "$value": "{radius.none}",
+      "$value": "{radius.full}",
       "$type": "dimension",
       "$description": "Badge radius."
     },

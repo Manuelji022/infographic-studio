@@ -1,275 +1,244 @@
 {
   "canvas": {
-    "$value": "{color.ivory-medium}",
-    "$type": "color",
-    "$description": "Theme light canvas color."
+    "$value": "{color.light-shell}",
+    "$type": "color"
   },
   "surface": {
-    "$value": "{color.ivory-light}",
-    "$type": "color",
-    "$description": "Theme light surface color."
+    "$value": "{color.light-page}",
+    "$type": "color"
   },
   "surface-feature": {
-    "$value": "{color.manilla}",
-    "$type": "color",
-    "$description": "Theme light surface-feature color."
+    "$value": "{color.light-brand-subtle}",
+    "$type": "color"
   },
   "surface-deep": {
-    "$value": "{color.oat-warm}",
-    "$type": "color",
-    "$description": "Theme light surface-deep color."
+    "$value": "{color.light-sunken}",
+    "$type": "color"
   },
   "surface-inverse": {
-    "$value": "{color.slate-dark}",
-    "$type": "color",
-    "$description": "Theme light surface-inverse color."
+    "$value": "{color.light-inverted}",
+    "$type": "color"
   },
   "text": {
-    "$value": "{color.slate-dark}",
-    "$type": "color",
-    "$description": "Theme light text color."
+    "$value": "{color.light-primary-foreground}",
+    "$type": "color"
   },
   "text-muted": {
-    "$value": "{color.slate-soft}",
-    "$type": "color",
-    "$description": "Theme light text-muted color."
+    "$value": "{color.light-secondary-foreground}",
+    "$type": "color"
   },
   "text-inverse": {
-    "$value": "{color.ivory-light}",
-    "$type": "color",
-    "$description": "Theme light text-inverse color."
+    "$value": "{color.light-on-inverted-foreground}",
+    "$type": "color"
   },
   "border": {
-    "$value": "{color.stone}",
-    "$type": "color",
-    "$description": "Theme light border color."
+    "$value": "{color.light-border-default}",
+    "$type": "color"
   },
   "border-strong": {
-    "$value": "{color.cloud-dark}",
-    "$type": "color",
-    "$description": "Theme light border-strong color."
+    "$value": "{color.light-border-strong}",
+    "$type": "color"
   },
   "accent": {
-    "$value": "{color.clay}",
-    "$type": "color",
-    "$description": "Theme light accent color."
+    "$value": "{color.light-brand-solid}",
+    "$type": "color"
   },
   "accent-hover": {
-    "$value": "{color.clay-deep}",
-    "$type": "color",
-    "$description": "Theme light accent-hover color."
+    "$value": "{color.light-brand-solid-hover}",
+    "$type": "color"
   },
   "on-accent": {
-    "$value": "{color.slate-dark}",
-    "$type": "color",
-    "$description": "Theme light on-accent color."
+    "$value": "{color.light-brand-ink}",
+    "$type": "color"
   },
   "focus-ring": {
-    "$value": "{color.slate-dark}",
-    "$type": "color",
-    "$description": "Theme light focus-ring color."
+    "$value": "{color.light-focus-ring}",
+    "$type": "color"
+  },
+  "danger": {
+    "$value": "{color.light-danger-solid}",
+    "$type": "color"
+  },
+  "danger-text": {
+    "$value": "{color.light-danger-foreground}",
+    "$type": "color"
+  },
+  "control": {
+    "$value": "{color.light-component}",
+    "$type": "color"
+  },
+  "control-hover": {
+    "$value": "{color.light-component-hover}",
+    "$type": "color"
+  },
+  "control-active": {
+    "$value": "{color.light-component-active}",
+    "$type": "color"
+  },
+  "surface-overlay": {
+    "$value": "{color.light-overlay}",
+    "$type": "color"
+  },
+  "surface-inverse-hover": {
+    "$value": "{color.light-inverted-hover}",
+    "$type": "color"
+  },
+  "text-subtle": {
+    "$value": "{color.light-tertiary-foreground}",
+    "$type": "color"
+  },
+  "text-disabled": {
+    "$value": "{color.light-disabled-foreground}",
+    "$type": "color"
+  },
+  "border-subtle": {
+    "$value": "{color.light-border-subtle}",
+    "$type": "color"
+  },
+  "accent-active": {
+    "$value": "{color.light-brand-solid-active}",
+    "$type": "color"
+  },
+  "accent-subtle": {
+    "$value": "{color.light-brand-subtle}",
+    "$type": "color"
+  },
+  "accent-text": {
+    "$value": "{color.light-brand-foreground}",
+    "$type": "color"
+  },
+  "accent-border": {
+    "$value": "{color.light-brand-border}",
+    "$type": "color"
+  },
+  "danger-hover": {
+    "$value": "{color.light-danger-solid-hover}",
+    "$type": "color"
+  },
+  "danger-subtle": {
+    "$value": "{color.light-danger-subtle}",
+    "$type": "color"
+  },
+  "danger-border": {
+    "$value": "{color.light-danger-border}",
+    "$type": "color"
+  },
+  "success": {
+    "$value": "{color.light-positive-solid}",
+    "$type": "color"
+  },
+  "success-text": {
+    "$value": "{color.light-positive-foreground}",
+    "$type": "color"
+  },
+  "success-subtle": {
+    "$value": "{color.light-positive-subtle}",
+    "$type": "color"
+  },
+  "success-border": {
+    "$value": "{color.light-positive-border}",
+    "$type": "color"
+  },
+  "warning": {
+    "$value": "{color.light-warning-solid}",
+    "$type": "color"
+  },
+  "warning-text": {
+    "$value": "{color.light-warning-foreground}",
+    "$type": "color"
+  },
+  "warning-subtle": {
+    "$value": "{color.light-warning-subtle}",
+    "$type": "color"
+  },
+  "warning-border": {
+    "$value": "{color.light-warning-border}",
+    "$type": "color"
   },
   "data": {
     "1": {
-      "$value": "{color.clay-deep}",
       "$type": "color",
-      "$description": "Theme light data color 1."
+      "$value": "{color.light-data-1}"
     },
     "2": {
-      "$value": "{color.slate-dark}",
       "$type": "color",
-      "$description": "Theme light data color 2."
+      "$value": "{color.light-data-2}"
     },
     "3": {
-      "$value": "{color.ochre}",
       "$type": "color",
-      "$description": "Theme light data color 3."
+      "$value": "{color.light-data-3}"
     },
     "4": {
-      "$value": "{color.olive}",
       "$type": "color",
-      "$description": "Theme light data color 4."
+      "$value": "{color.light-data-4}"
     },
     "5": {
-      "$value": "{color.taupe}",
       "$type": "color",
-      "$description": "Theme light data color 5."
+      "$value": "{color.light-data-5}"
     },
     "6": {
-      "$value": "{color.sage}",
       "$type": "color",
-      "$description": "Theme light data color 6."
-    }
-  },
-  "danger": {
-    "$value": "{color.red}",
-    "$type": "color",
-    "$description": "Theme light danger color. Borders and icons only, never text."
-  },
-  "danger-text": {
-    "$value": "{color.red-deep}",
-    "$type": "color",
-    "$description": "Theme light danger-text color. Error messages and their icon."
-  },
-  "chart": {
-    "highlight": {
-      "$value": "{color.yellow}",
-      "$type": "color",
-      "$description": "Theme light chart highlight color."
-    },
-    "highlight-soft": {
-      "$value": "{color.yellow-pale}",
-      "$type": "color",
-      "$description": "Theme light chart soft highlight color."
-    },
-    "on-highlight": {
-      "$value": "{color.slate-dark}",
-      "$type": "color",
-      "$description": "Theme light chart highlight foreground color."
-    },
-    "negative": {
-      "$value": "{color.red}",
-      "$type": "color",
-      "$description": "Theme light chart negative emphasis color."
-    },
-    "on-negative": {
-      "$value": "{color.ivory-light}",
-      "$type": "color",
-      "$description": "Theme light chart negative foreground color."
-    },
-    "gap": {
-      "$value": "{color.ivory-light}",
-      "$type": "color",
-      "$description": "Theme light chart cell gap color."
-    },
-    "grid": {
-      "$value": "{color.stone}",
-      "$type": "color",
-      "$description": "Theme light chart grid color."
+      "$value": "{color.light-data-6}"
     }
   },
   "on-data": {
     "1": {
-      "$value": "{color.slate-dark}",
       "$type": "color",
-      "$description": "Theme light on-data 1 foreground color."
+      "$value": "{color.light-chart-ink}"
     },
     "2": {
-      "$value": "{color.ivory-light}",
       "$type": "color",
-      "$description": "Theme light on-data 2 foreground color."
+      "$value": "{color.light-chart-ink}"
     },
     "3": {
-      "$value": "{color.slate-dark}",
       "$type": "color",
-      "$description": "Theme light on-data 3 foreground color."
+      "$value": "{color.light-chart-ink}"
     },
     "4": {
-      "$value": "{color.ivory-light}",
       "$type": "color",
-      "$description": "Theme light on-data 4 foreground color."
+      "$value": "{color.light-chart-ink}"
     },
     "5": {
-      "$value": "{color.ivory-light}",
       "$type": "color",
-      "$description": "Theme light on-data 5 foreground color."
+      "$value": "{color.light-chart-ink}"
     },
     "6": {
-      "$value": "{color.slate-dark}",
       "$type": "color",
-      "$description": "Theme light on-data 6 foreground color."
+      "$value": "{color.light-chart-ink}"
     }
   },
-  "control": {
-    "$value": "{color.ivory-light}",
-    "$type": "color"
+  "chart": {
+    "highlight": {
+      "$type": "color",
+      "$value": "{color.light-chart-highlight}"
+    },
+    "highlight-soft": {
+      "$type": "color",
+      "$value": "{color.light-chart-highlight-soft}"
+    },
+    "on-highlight": {
+      "$type": "color",
+      "$value": "{color.light-data-2}"
+    },
+    "negative": {
+      "$type": "color",
+      "$value": "{color.light-chart-negative}"
+    },
+    "on-negative": {
+      "$type": "color",
+      "$value": "{color.light-on-solid-foreground}"
+    },
+    "gap": {
+      "$type": "color",
+      "$value": "{color.light-page}"
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{color.light-border-default}"
+    }
   },
-  "control-hover": {
-    "$value": "{color.oat-warm}",
-    "$type": "color"
-  },
-  "control-active": {
-    "$value": "{color.oat-warm}",
-    "$type": "color"
-  },
-  "surface-overlay": {
-    "$value": "{color.ivory-light}",
-    "$type": "color"
-  },
-  "surface-inverse-hover": {
-    "$value": "{color.slate-medium}",
-    "$type": "color"
-  },
-  "text-subtle": {
-    "$value": "{color.slate-soft}",
-    "$type": "color"
-  },
-  "text-disabled": {
-    "$value": "{color.slate-soft}",
-    "$type": "color"
-  },
-  "border-subtle": {
-    "$value": "{color.stone}",
-    "$type": "color"
-  },
-  "accent-active": {
-    "$value": "{color.clay-deep}",
-    "$type": "color"
-  },
-  "accent-subtle": {
-    "$value": "{color.manilla}",
-    "$type": "color"
-  },
-  "accent-text": {
-    "$value": "{color.slate-dark}",
-    "$type": "color"
-  },
-  "accent-border": {
-    "$value": "{color.cloud-dark}",
-    "$type": "color"
-  },
-  "danger-hover": {
-    "$value": "{color.red-deep}",
-    "$type": "color"
-  },
-  "danger-subtle": {
-    "$value": "{color.ivory-light}",
-    "$type": "color"
-  },
-  "danger-border": {
-    "$value": "{color.red}",
-    "$type": "color"
-  },
-  "success": {
-    "$value": "{color.olive}",
-    "$type": "color"
-  },
-  "success-text": {
-    "$value": "{color.olive}",
-    "$type": "color"
-  },
-  "success-subtle": {
-    "$value": "{color.ivory-light}",
-    "$type": "color"
-  },
-  "success-border": {
-    "$value": "{color.olive}",
-    "$type": "color"
-  },
-  "warning": {
-    "$value": "{color.ochre}",
-    "$type": "color"
-  },
-  "warning-text": {
-    "$value": "{color.ochre}",
-    "$type": "color"
-  },
-  "warning-subtle": {
-    "$value": "{color.ivory-light}",
-    "$type": "color"
-  },
-  "warning-border": {
-    "$value": "{color.ochre}",
-    "$type": "color"
+  "on-accent-active": {
+    "$type": "color",
+    "$value": "{color.light-on-solid-foreground}"
   }
 }

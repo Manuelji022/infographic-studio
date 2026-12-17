@@ -2,6 +2,8 @@
 
 Start here. This file says where things live; it does not duplicate them. A condensed link list for LLMs is in `llms.txt`. Imported in code as `@ds/*` (tsconfig path to this folder).
 
+Paper follows the [Manuelji Design System](https://manuelji-design-system.vercel.app/). The DTCG files in this repo adopt the palette, typography, and corner radii from source revision e08c58a. The app maps these values to its existing semantic roles. It uses darker control outlines, focus and text tones where needed for contrast, and a categorical palette for graphs. The app and its HTML exports use local CSS and fonts.
+
 ## Where things live
 
 | Need | Location |
@@ -22,7 +24,7 @@ Start here. This file says where things live; it does not duplicate them. A cond
 ## Naming conventions
 
 - **CSS custom properties**: `--ds-<group>-<name>`. Groups: `color` (primitives), `surface`, `text`, `border`, `accent`, `danger`, `focus`, `radius`, `spacing`, `font`, `type` (typography scale), `chart`, `data`, `on`. Prefer semantic groups over `--ds-color-*` primitives in components.
-- **Themes**: light and dark override the semantic tokens only; never hard-code a colour.
+- **Visual identity**: Paper is shared by the app UI, infographics, charts, and HTML exports. Paper uses neutral greys, a blue accent, Geist for text and Geist Mono for code. Light and dark override semantic tokens. Chart series use a categorical palette with an accessible text colour for each fill. Automatic follows the system colour scheme.
 - **Infographic classes**: BEM with an `ig-` prefix: `ig-<block>`, `ig-<block>__<element>`, `ig-<block>--<variant>`. Charts are `ig-chart` plus `ig-chart-<type>`.
 - **Chart ids**: match `CHART_ID_PATTERN` (`/^[a-z][a-z0-9-]{0,31}$/`), referenced via the `data-chart` attribute.
 - **React components**: PascalCase folder per component with `<Name>.tsx`, `<Name>.module.css` and `index.ts`.

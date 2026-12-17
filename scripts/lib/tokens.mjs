@@ -10,9 +10,6 @@ const tokenFiles = [
   'semantic.tokens.json',
   'themes/light.tokens.json',
   'themes/dark.tokens.json',
-  'styles/paper/base.tokens.json',
-  'styles/paper/light.tokens.json',
-  'styles/paper/dark.tokens.json',
 ];
 
 function isAlias(value) {
@@ -82,14 +79,6 @@ function validateValue(value, type, token) {
 }
 
 function compareThemeKeys(documents) {
-  const paperThemes = documents.filter((document) => /styles\/paper\/(light|dark)\.tokens\.json$/.test(document.file));
-  if (paperThemes.length === 2) {
-    const keys = paperThemes.map((document) => flattenGroups([document])
-      .map((token) => token.path.replace(/^styles\.paper\.(light|dark)\./, '')).sort());
-    if (JSON.stringify(keys[0]) !== JSON.stringify(keys[1])) {
-      throw new Error('Paper light/dark token keys differ');
-    }
-  }
   const themes = documents.filter((document) => document.file.startsWith('themes/'));
   if (themes.length !== 2) return;
 

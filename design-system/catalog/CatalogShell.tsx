@@ -8,7 +8,6 @@ import styles from "./catalog.module.css";
 import type {
   CatalogLocale,
   CatalogSection,
-  CatalogStyle,
   CatalogTheme,
   ChartsCatalogData,
   InfographicCatalogData,
@@ -20,10 +19,6 @@ const themes: { value: CatalogTheme; icon: IconName; label: string }[] = [
   { value: "dark", icon: "moon", label: "Dark theme" },
 ];
 const locales: CatalogLocale[] = ["es", "en"];
-const styleOptions: { value: CatalogStyle; label: string }[] = [
-  { value: "studio", label: "Studio" },
-  { value: "paper", label: "Paper" },
-];
 
 /** Mirrors a toggle into the query string without navigating or touching scroll. */
 function syncParam(key: string, value: string) {
@@ -40,36 +35,20 @@ type CatalogShellProps = {
 };
 
 function CatalogShellInner({ title, sections, infographic, charts }: CatalogShellProps) {
-  // Style and theme live in ?style= and ?theme= (scriptable screenshots). replaceState is
+  // The theme lives in ?theme= (scriptable screenshots). replaceState is
   // integrated with the Next.js router, so useSearchParams re-renders after each toggle.
   const params = useSearchParams();
   const wantedTheme = params.get("theme");
   const theme: CatalogTheme =
     wantedTheme === "light" || wantedTheme === "dark" ? wantedTheme : "auto";
-  const style: CatalogStyle = params.get("style") === "paper" ? "paper" : "studio";
   const [locale, setLocale] = useState<CatalogLocale>("es");
 
   return (
-    <div className={styles.stage} data-ds-theme={theme} data-ds-style={style}>
+    <div className={styles.stage} data-ds-theme={theme}>
       <header className={styles.toolbar}>
         <div className={styles.toolbarInner}>
           <h1 className="ds-type-subheading-sans">{title}</h1>
           <div className={styles.controls}>
-            <div className={styles.group} role="group" aria-label="Style">
-              {styleOptions.map(({ value, label }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={styles.toggle}
-                  aria-pressed={style === value}
-                  onClick={() => {
-                    syncParam("style", value);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
             <div className={styles.group} role="group" aria-label="Theme">
               {themes.map(({ value, icon, label }) => (
                 <button
@@ -106,7 +85,7 @@ function CatalogShellInner({ title, sections, infographic, charts }: CatalogShel
       <main className={styles.content}>
         {sections.map(({ id, title, Component }) => (
           <section key={id} id={id} className={styles.section}>
-            <h2 className="ds-type-subheading-serif">{title[locale]}</h2>
+            <h2 className="ds-type-subheading">{title[locale]}</h2>
             <Component locale={locale} theme={theme} infographic={infographic} charts={charts} />
           </section>
         ))}

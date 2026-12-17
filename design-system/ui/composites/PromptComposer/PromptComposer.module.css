@@ -11,7 +11,6 @@
   flex-direction: column;
   box-sizing: border-box;
   border: 1px solid var(--ds-border-strong);
-  border-radius: var(--ds-radius-2xl);
   background: var(--ds-surface);
   min-width: 0;
 }
@@ -25,7 +24,7 @@
   background: var(--ds-surface-deep);
 }
 
-/* Higher specificity than the Textarea primitive (incl. its Paper rules): the container draws border and focus. */
+/* Higher specificity than the Textarea primitive: the container draws border and focus. */
 .container .textarea.textarea {
   min-height: 220px;
   max-height: 60vh;
@@ -72,7 +71,6 @@
   gap: var(--ds-spacing-8);
   margin: 0;
   padding: 0 var(--ds-spacing-16) var(--ds-spacing-8);
-  color: var(--ds-danger);
   font-size: var(--ds-type-body-sm-size);
 }
 
@@ -159,28 +157,25 @@
   }
 }
 
-/* Paper style */
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .container {
-    border-radius: var(--ds-paper-radius-3xl);
-  }
+.container {
+  border-radius: var(--ds-radius-2xl);
+}
 
-  :scope .container .textarea {
-    border-radius: var(--ds-paper-radius-3xl) var(--ds-paper-radius-3xl) 0 0;
-  }
+.container .textarea {
+  border-radius: var(--ds-radius-2xl) var(--ds-radius-2xl) 0 0;
+}
 
-  :scope .iconButton,
-  :scope .addUrl {
-    border-radius: var(--ds-paper-radius-lg);
-    color: var(--ds-text-subtle);
-  }
+.iconButton,
+.addUrl {
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-text-subtle);
+}
 
-  :scope .iconButton:hover:not(:disabled),
-  :scope .addUrl:hover:not(:disabled) {
-    color: var(--ds-text);
-  }
+.iconButton:hover:not(:disabled),
+.addUrl:hover:not(:disabled) {
+  color: var(--ds-text);
+}
 
-  :scope .urlError {
-    color: var(--ds-danger-text);
-  }
+.urlError {
+  color: var(--ds-danger-text);
 }
