@@ -11,7 +11,6 @@
   min-height: 36px;
   padding: 0 var(--ds-spacing-8);
   border: 1px solid transparent;
-  border-radius: var(--ds-radius-lg);
   background: transparent;
   color: var(--ds-text);
   font-family: var(--ds-type-ui-medium-family);
@@ -22,7 +21,6 @@
 
 .trigger:hover:not(:disabled),
 .trigger[aria-expanded="true"] {
-  border-color: var(--ds-border);
   background: var(--ds-control-hover);
 }
 
@@ -54,8 +52,6 @@
   padding: var(--ds-spacing-4);
   list-style: none;
   border: 1px solid var(--ds-border-strong);
-  border-radius: var(--ds-radius-xl);
-  background: var(--ds-surface);
 }
 
 .option {
@@ -63,7 +59,6 @@
   flex-direction: column;
   gap: 2px;
   padding: var(--ds-spacing-8) var(--ds-spacing-12);
-  border-radius: var(--ds-radius-lg);
   cursor: pointer;
 }
 
@@ -89,23 +84,20 @@
   line-height: var(--ds-type-caption-leading);
 }
 
-/* Paper style */
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .trigger:hover:not(:disabled),
-  :scope .trigger[aria-expanded="true"] {
-    border-color: var(--ds-border-strong);
-  }
+.trigger:hover:not(:disabled),
+.trigger[aria-expanded="true"] {
+  border-color: var(--ds-border-strong);
+}
 
-  :scope .trigger {
-    border-radius: var(--ds-paper-radius-lg);
-  }
+.trigger {
+  border-radius: var(--ds-radius-lg);
+}
 
-  :scope .list {
-    border-radius: var(--ds-paper-radius-2xl);
-    background: var(--ds-surface-overlay);
-  }
+.list {
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-surface-overlay);
+}
 
-  :scope .option {
-    border-radius: var(--ds-paper-radius-lg);
-  }
+.option {
+  border-radius: var(--ds-radius-lg);
 }

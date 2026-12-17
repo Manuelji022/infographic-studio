@@ -1,6 +1,5 @@
 .base {
   color: var(--ds-text);
-  border-radius: var(--ds-radius-badge);
 }
 
 .neutral {
@@ -17,15 +16,9 @@
 }
 
 .solid {
-  background: var(--ds-surface-deep);
+  background: var(--ds-control);
 }
 
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .solid {
-    background: var(--ds-control);
-  }
-
-  :scope .base {
-    border-radius: var(--ds-paper-radius-full);
-  }
+.base {
+  border-radius: var(--ds-radius-full);
 }

@@ -17,7 +17,7 @@ Aplicar los roles tipográficos del sistema y sus tonos semánticos a cualquier 
 
 ## Variantes y estados
 
-Roles: `display`, `heading`, `subheading-serif`, `subheading-sans`, `title`, `body`, `body-lg`, `body-strong`, `body-sm`, `ui`, `ui-medium`, `ui-strong`, `ui-sm`, `caption`, `caption-medium`, `label` y `code`. Tonos: `default`, `muted` e `inverse`.
+Roles: `display`, `heading`, `subheading`, `subheading-sans`, `title`, `body`, `body-lg`, `body-strong`, `body-sm`, `ui`, `ui-medium`, `ui-strong`, `ui-sm`, `caption`, `caption-medium`, `label` y `code`. Tonos: `default`, `muted` e `inverse`.
 
 ## Accesibilidad
 
@@ -26,7 +26,3 @@ El elemento se elige con `as` para conservar la jerarquía semántica. El compon
 ## Cuándo usarlo y cuándo no
 
 Úsalo para texto que debe adoptar un rol tipográfico del sistema. No lo uses para controles interactivos ni para reemplazar elementos semánticos con una jerarquía incorrecta.
-
-## Estilo Paper
-
-Sin reglas propias: los roles tipográficos y los tonos se adaptan por los tokens de Paper (Geist, escala 56/44/24/20/18/15/13/12/11).

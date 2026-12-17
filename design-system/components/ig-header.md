@@ -10,7 +10,7 @@ Presenta la tesis principal de la infografía mediante un titular contundente y 
 ```
 
 ## Variantes y estados
-No tiene variantes. El titular usa tipografía display y la entradilla tipografía serif de subtítulo.
+No tiene variantes. El titular usa tipografía display y la entradilla el rol tipográfico de subtítulo.
 
 ## Accesibilidad
 Mantén el titular como texto visible y usa un único h1. El borde usa `--ds-text` sobre el fondo; conserva

@@ -42,11 +42,11 @@ Canonical markup:
 }
 
 .ig-verdict__text {
-  font-family: var(--ds-type-subheading-serif-family);
-  font-size: clamp(22px, var(--ds-type-subheading-serif-size), 32px);
-  font-weight: var(--ds-type-subheading-serif-weight);
-  line-height: var(--ds-type-subheading-serif-leading);
-  letter-spacing: var(--ds-type-subheading-serif-tracking);
+  font-family: var(--ds-type-subheading-family);
+  font-size: clamp(22px, var(--ds-type-subheading-size), 32px);
+  font-weight: var(--ds-type-subheading-weight);
+  line-height: var(--ds-type-subheading-leading);
+  letter-spacing: var(--ds-type-subheading-tracking);
 }
 
 .ig-footer {

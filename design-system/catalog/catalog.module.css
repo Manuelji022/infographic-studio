@@ -2,7 +2,7 @@
   min-height: 100vh;
   background: var(--ds-canvas);
   color: var(--ds-text);
-  font-family: var(--ds-font-serif);
+  font-family: var(--ds-font-sans);
 }
 
 .toolbar {

@@ -12,7 +12,7 @@ export default async function NotFound() {
     <main className={styles.main}>
       <Card className={styles.card}>
         <Text as="p" variant="heading" className={styles.code}>404</Text>
-        <Text as="h1" variant="subheading-serif" className={styles.title}>
+        <Text as="h1" variant="subheading" className={styles.title}>
           {messages.notFoundTitle}
         </Text>
         <Text tone="muted" className={styles.body}>{messages.notFoundBody}</Text>

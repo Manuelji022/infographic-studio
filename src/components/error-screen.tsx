@@ -45,7 +45,7 @@ export function ErrorScreen({
   return (
     <main className={styles.main}>
       <Card className={styles.card}>
-        <Text as="h1" variant="subheading-serif" className={styles.title}>
+        <Text as="h1" variant="subheading" className={styles.title}>
           {messages.errorTitle}
         </Text>
         <ErrorMessage

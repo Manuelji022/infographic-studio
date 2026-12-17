@@ -1,5 +1,7 @@
 # Design system — Plan de implementación (M1)
 
+> Este plan documenta la implementación inicial. La identidad vigente es Paper. La [especificación](FUNCTIONAL_SPEC.md#6-design-system) y los [tokens](design-system/README.md) describen la paleta y la tipografía actuales.
+
 > Estado: **cerrado** · 2026-10-30
 > El propietario dio por concluido el design system tras la Oleada 4. La Oleada 5 (E2E con Playwright y cierre formal) **se descarta** y no forma parte de M1. Los cambios de alcance ya están en `FUNCTIONAL_SPEC.md` §6 y §11 (la spec manda; este plan es el "cómo").
 > Después del DS se hizo la librería de gráficos (M1b, **cerrada el 2026-10-30**, plan en `CHART_LIBRARY_PLAN.md`). Siguiente trabajo: **M2 — Frontend** (`FUNCTIONAL_SPEC.md` §11).

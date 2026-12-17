@@ -164,7 +164,7 @@
   background: var(--chart-color);
   color: var(--chart-on);
   border: 2px solid var(--ds-chart-gap);
-  /* Yellow fails 3:1 on light surfaces: a 1px edge inside the gap marks the cell. */
+  /* A 1px edge inside the gap separates highlighted cells from the surface. */
   outline: 1px solid var(--chart-edge, transparent);
   outline-offset: -3px;
 }
@@ -172,18 +172,6 @@
 .ig-chart__highlight,
 .ig-chart__highlight-soft {
   --chart-edge: var(--ds-border-strong);
-}
-
-[data-ds-theme="dark"] .ig-chart__highlight,
-[data-ds-theme="dark"] .ig-chart__highlight-soft {
-  --chart-edge: transparent;
-}
-
-@media (prefers-color-scheme: dark) {
-  [data-ds-theme="auto"] .ig-chart__highlight,
-  [data-ds-theme="auto"] .ig-chart__highlight-soft {
-    --chart-edge: transparent;
-  }
 }
 
 /* Only hide: showing restores each element's own display (block, flex, inline...). */

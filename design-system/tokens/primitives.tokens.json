@@ -1,162 +1,401 @@
 {
   "color": {
-    "slate-dark": {
-      "$value": "#141413",
-      "$type": "color",
-      "$description": "The slate-dark palette color."
+    "light-page": {
+      "$value": "#FFFFFF",
+      "$type": "color"
     },
-    "slate-medium": {
-      "$value": "#3d3d3a",
-      "$type": "color",
-      "$description": "The slate-medium palette color."
+    "light-shell": {
+      "$value": "oklch(97.3% 0 0)",
+      "$type": "color"
     },
-    "ivory-medium": {
-      "$value": "#f0eee6",
-      "$type": "color",
-      "$description": "The ivory-medium palette color."
+    "light-sunken": {
+      "$value": "#0000000D",
+      "$type": "color"
     },
-    "ivory-light": {
-      "$value": "#faf9f5",
-      "$type": "color",
-      "$description": "The ivory-light palette color."
+    "light-overlay": {
+      "$value": "oklch(100% 0 0)",
+      "$type": "color"
     },
-    "oat-warm": {
-      "$value": "#e3dacc",
-      "$type": "color",
-      "$description": "The oat-warm palette color."
+    "light-component": {
+      "$value": "#0000000F",
+      "$type": "color"
     },
-    "manilla": {
-      "$value": "#f5e3c7",
-      "$type": "color",
-      "$description": "The manilla palette color."
+    "light-component-hover": {
+      "$value": "#00000017",
+      "$type": "color"
     },
-    "stone": {
-      "$value": "#cccbc8",
-      "$type": "color",
-      "$description": "The stone palette color."
+    "light-component-active": {
+      "$value": "#0000001F",
+      "$type": "color"
     },
-    "cloud-medium": {
-      "$value": "#b0aea5",
-      "$type": "color",
-      "$description": "The cloud-medium palette color."
+    "light-primary-foreground": {
+      "$value": "#000000DF",
+      "$type": "color"
     },
-    "cloud-dark": {
-      "$value": "#87867f",
-      "$type": "color",
-      "$description": "The cloud-dark palette color."
+    "light-secondary-foreground": {
+      "$value": "#0000009B",
+      "$type": "color"
     },
-    "clay": {
-      "$value": "#d97757",
-      "$type": "color",
-      "$description": "The clay palette color."
+    "light-tertiary-foreground": {
+      "$value": "#00000072",
+      "$type": "color"
     },
-    "clay-deep": {
-      "$value": "#c6613f",
-      "$type": "color",
-      "$description": "The clay-deep palette color."
+    "light-disabled-foreground": {
+      "$value": "#00000044",
+      "$type": "color"
     },
-    "slate-soft": {
-      "$value": "#5e5d59",
-      "$type": "color",
-      "$description": "The slate-soft palette color."
+    "light-on-solid-foreground": {
+      "$value": "#FFFFFF",
+      "$type": "color"
     },
-    "slate-raised": {
-      "$value": "#1f1f1d",
-      "$type": "color",
-      "$description": "The slate-raised palette color."
+    "light-brand-solid": {
+      "$value": "#0090FF",
+      "$type": "color"
     },
-    "manilla-night": {
-      "$value": "#3a3226",
-      "$type": "color",
-      "$description": "The manilla-night palette color."
+    "light-brand-solid-hover": {
+      "$value": "#0588F0",
+      "$type": "color"
     },
-    "ochre": {
-      "$value": "#a8741a",
-      "$type": "color",
-      "$description": "The ochre palette color."
+    "light-brand-solid-active": {
+      "$value": "#0D74CE",
+      "$type": "color"
     },
-    "ochre-light": {
-      "$value": "#d4a24a",
-      "$type": "color",
-      "$description": "The ochre-light palette color."
+    "light-brand-subtle": {
+      "$value": "#008FF519",
+      "$type": "color"
     },
-    "olive": {
-      "$value": "#66742f",
-      "$type": "color",
-      "$description": "The olive palette color."
+    "light-brand-foreground": {
+      "$value": "#0A66B8",
+      "$type": "color"
     },
-    "olive-light": {
-      "$value": "#9aab5c",
-      "$type": "color",
-      "$description": "The olive-light palette color."
+    "light-brand-border": {
+      "$value": "#0088F653",
+      "$type": "color"
     },
-    "taupe": {
-      "$value": "#8a6a55",
-      "$type": "color",
-      "$description": "The taupe palette color."
+    "light-positive-solid": {
+      "$value": "#30A46C",
+      "$type": "color"
     },
-    "taupe-light": {
-      "$value": "#b89580",
-      "$type": "color",
-      "$description": "The taupe-light palette color."
+    "light-positive-subtle": {
+      "$value": "#00A43319",
+      "$type": "color"
     },
-    "sage": {
-      "$value": "#6f8266",
-      "$type": "color",
-      "$description": "The sage palette color."
+    "light-positive-foreground": {
+      "$value": "#008647D4",
+      "$type": "color"
     },
-    "sage-light": {
-      "$value": "#9db08f",
-      "$type": "color",
-      "$description": "The sage-light palette color."
+    "light-positive-border": {
+      "$value": "#00963C52",
+      "$type": "color"
     },
-    "red": {
-      "$value": "#e2162a",
-      "$type": "color",
-      "$description": "The red palette color. Error signal; non-text use only (4.1:1 on canvas)."
+    "light-warning-solid": {
+      "$value": "#F76B15",
+      "$type": "color"
     },
-    "red-deep": {
-      "$value": "#d4132a",
-      "$type": "color",
-      "$description": "The red-deep palette color. Error text in the light theme (4.6:1 on canvas)."
+    "light-warning-subtle": {
+      "$value": "#FF9C0029",
+      "$type": "color"
     },
-    "red-light": {
-      "$value": "#ff6b78",
-      "$type": "color",
-      "$description": "The red-light palette color. Error text in the dark theme (6.7:1 on canvas)."
+    "light-warning-foreground": {
+      "$value": "#EF5F00",
+      "$type": "color"
     },
-    "yellow": {
-      "$value": "#FFCD00",
-      "$type": "color",
-      "$description": "Yellow palette color."
+    "light-warning-border": {
+      "$value": "#FF81007D",
+      "$type": "color"
     },
-    "yellow-light": {
-      "$value": "#FFDA48",
-      "$type": "color",
-      "$description": "Light yellow palette color."
+    "light-danger-solid": {
+      "$value": "#E54D2E",
+      "$type": "color"
     },
-    "yellow-pale": {
-      "$value": "#FFE586",
-      "$type": "color",
-      "$description": "Pale yellow palette color."
+    "light-danger-solid-hover": {
+      "$value": "#DD4425",
+      "$type": "color"
     },
-    "yellow-muted": {
-      "$value": "#EDE0B0",
+    "light-danger-subtle": {
+      "$value": "#FF200008",
+      "$type": "color"
+    },
+    "light-danger-foreground": {
+      "$value": "#D13415",
+      "$type": "color"
+    },
+    "light-danger-border": {
+      "$value": "#F92D0050",
+      "$type": "color"
+    },
+    "light-inverted": {
+      "$value": "#000000F2",
+      "$type": "color"
+    },
+    "light-inverted-hover": {
+      "$value": "#000000CC",
+      "$type": "color"
+    },
+    "light-on-inverted-foreground": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "light-border-default": {
+      "$value": "#0000000F",
+      "$type": "color"
+    },
+    "light-border-subtle": {
+      "$value": "#00000006",
+      "$type": "color"
+    },
+    "light-border-strong": {
+      "$value": "#00000070",
+      "$type": "color"
+    },
+    "light-focus-ring": {
+      "$value": "#0D74CE",
+      "$type": "color"
+    },
+    "light-data-1": {
       "$type": "color",
-      "$description": "Muted yellow palette color."
+      "$value": "#0D74CE"
+    },
+    "light-data-2": {
+      "$type": "color",
+      "$value": "#353C49"
+    },
+    "light-data-3": {
+      "$type": "color",
+      "$value": "#9B5300"
+    },
+    "light-data-4": {
+      "$type": "color",
+      "$value": "#08745C"
+    },
+    "light-data-5": {
+      "$type": "color",
+      "$value": "#7649A0"
+    },
+    "light-data-6": {
+      "$type": "color",
+      "$value": "#A63869"
+    },
+    "light-chart-ink": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "light-chart-highlight": {
+      "$type": "color",
+      "$value": "#A9D6FF"
+    },
+    "light-chart-highlight-soft": {
+      "$type": "color",
+      "$value": "#D6EBFF"
+    },
+    "dark-page": {
+      "$value": "#111111",
+      "$type": "color"
+    },
+    "dark-shell": {
+      "$value": "#000000",
+      "$type": "color"
+    },
+    "dark-sunken": {
+      "$value": "#00000066",
+      "$type": "color"
+    },
+    "dark-overlay": {
+      "$value": "oklch(25.2% 0 0)",
+      "$type": "color"
+    },
+    "dark-component": {
+      "$value": "#FFFFFF12",
+      "$type": "color"
+    },
+    "dark-component-hover": {
+      "$value": "#FFFFFF1B",
+      "$type": "color"
+    },
+    "dark-component-active": {
+      "$value": "#FFFFFF22",
+      "$type": "color"
+    },
+    "dark-primary-foreground": {
+      "$value": "#FFFFFFED",
+      "$type": "color"
+    },
+    "dark-secondary-foreground": {
+      "$value": "#FFFFFFAF",
+      "$type": "color"
+    },
+    "dark-tertiary-foreground": {
+      "$value": "#FFFFFF64",
+      "$type": "color"
+    },
+    "dark-disabled-foreground": {
+      "$value": "#FFFFFF55",
+      "$type": "color"
+    },
+    "dark-on-solid-foreground": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "dark-brand-solid": {
+      "$value": "#0090FF",
+      "$type": "color"
+    },
+    "dark-brand-solid-hover": {
+      "$value": "#3B9EFF",
+      "$type": "color"
+    },
+    "dark-brand-solid-active": {
+      "$value": "#70B8FF",
+      "$type": "color"
+    },
+    "dark-brand-subtle": {
+      "$value": "#0077FF3A",
+      "$type": "color"
+    },
+    "dark-brand-foreground": {
+      "$value": "#70B8FF",
+      "$type": "color"
+    },
+    "dark-brand-border": {
+      "$value": "#0F89FD7F",
+      "$type": "color"
+    },
+    "dark-positive-solid": {
+      "$value": "#30A46C",
+      "$type": "color"
+    },
+    "dark-positive-subtle": {
+      "$value": "#22FF991E",
+      "$type": "color"
+    },
+    "dark-positive-foreground": {
+      "$value": "#43FEA4AB",
+      "$type": "color"
+    },
+    "dark-positive-border": {
+      "$value": "#44FFAA4B",
+      "$type": "color"
+    },
+    "dark-warning-solid": {
+      "$value": "#F76B15",
+      "$type": "color"
+    },
+    "dark-warning-subtle": {
+      "$value": "#FB6A0025",
+      "$type": "color"
+    },
+    "dark-warning-foreground": {
+      "$value": "#FF801F",
+      "$type": "color"
+    },
+    "dark-warning-border": {
+      "$value": "#FD75045C",
+      "$type": "color"
+    },
+    "dark-danger-solid": {
+      "$value": "#E54D2E",
+      "$type": "color"
+    },
+    "dark-danger-solid-hover": {
+      "$value": "#EC6142",
+      "$type": "color"
+    },
+    "dark-danger-subtle": {
+      "$value": "#FF55330F",
+      "$type": "color"
+    },
+    "dark-danger-foreground": {
+      "$value": "#FF977D",
+      "$type": "color"
+    },
+    "dark-danger-border": {
+      "$value": "#FF4F3864",
+      "$type": "color"
+    },
+    "dark-inverted": {
+      "$value": "#FFFFFFF2",
+      "$type": "color"
+    },
+    "dark-inverted-hover": {
+      "$value": "#FFFFFFCC",
+      "$type": "color"
+    },
+    "dark-on-inverted-foreground": {
+      "$value": "#000000",
+      "$type": "color"
+    },
+    "dark-border-default": {
+      "$value": "#FFFFFF12",
+      "$type": "color"
+    },
+    "dark-border-subtle": {
+      "$value": "#FFFFFF09",
+      "$type": "color"
+    },
+    "dark-border-strong": {
+      "$value": "#FFFFFF64",
+      "$type": "color"
+    },
+    "dark-focus-ring": {
+      "$value": "#3B9EFF",
+      "$type": "color"
+    },
+    "dark-data-1": {
+      "$type": "color",
+      "$value": "#70B8FF"
+    },
+    "dark-data-2": {
+      "$type": "color",
+      "$value": "#D2D8E0"
+    },
+    "dark-data-3": {
+      "$type": "color",
+      "$value": "#F3AD59"
+    },
+    "dark-data-4": {
+      "$type": "color",
+      "$value": "#56D2AC"
+    },
+    "dark-data-5": {
+      "$type": "color",
+      "$value": "#BEA0EA"
+    },
+    "dark-data-6": {
+      "$type": "color",
+      "$value": "#F396BA"
+    },
+    "dark-chart-ink": {
+      "$type": "color",
+      "$value": "#111111"
+    },
+    "dark-chart-highlight": {
+      "$type": "color",
+      "$value": "#165187"
+    },
+    "dark-chart-highlight-soft": {
+      "$type": "color",
+      "$value": "#203C57"
+    },
+    "light-brand-ink": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "Readable ink on the upstream bright blue action fill."
+    },
+    "dark-brand-ink": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "Readable ink on the upstream bright blue action fill."
+    },
+    "light-chart-negative": {
+      "$type": "color",
+      "$value": "#D13415"
+    },
+    "dark-chart-negative": {
+      "$type": "color",
+      "$value": "#B82C0F"
     }
   },
   "font": {
-    "serif": {
-      "$value": [
-        "Source Serif 4",
-        "ui-serif",
-        "Georgia",
-        "serif"
-      ],
-      "$type": "fontFamily",
-      "$description": "The serif font stack."
-    },
     "sans": {
       "$value": [
         "Geist",
@@ -250,6 +489,30 @@
       "$value": "24px",
       "$type": "dimension",
       "$description": "3x large corner radius."
+    },
+    "xs": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "sm": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "6px",
+      "$type": "dimension"
+    },
+    "10": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "20": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "full": {
+      "$value": "9999px",
+      "$type": "dimension"
     }
   }
 }

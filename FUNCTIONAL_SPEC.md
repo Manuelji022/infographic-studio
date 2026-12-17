@@ -281,7 +281,7 @@ Es el lenguaje visual común de todo el producto. Tiene **dos consumidores** que
 
 El agente **nunca genera componentes React**: solo fragmentos HTML con clases `ig-*` (§5.4).
 
-> **Estilo visual: editorial de papel cálido.** Superficies marfil, serif para el cuerpo, sans para la interfaz y un único acento arcilla. Se inspira en una referencia externa de estilo, **sin copiarla**: las fuentes son libres y los nombres de tokens son propios (`--ds-*`). La referencia estructural de los componentes de infografía sigue siendo el artifact [*Los sacrificios ya están decididos*](https://claude.ai/artifact/D2HeTGpqvoK2jRFPn4YikW), del que salen los componentes ★ y el patrón narrativo de §6.2. El **plan de ejecución** vive en `DESIGN_SYSTEM_PLAN.md`; esta sección define el *qué*.
+> **Estilo visual: Paper.** La interfaz, las infografías, los gráficos y las exportaciones usan superficies grises neutras, un acento azul y tipografía Geist. La referencia visual es el [Manuelji Design System](https://manuelji-design-system.vercel.app/). La referencia estructural de los componentes de infografía sigue siendo el artifact [*Los sacrificios ya están decididos*](https://claude.ai/artifact/D2HeTGpqvoK2jRFPn4YikW), del que salen los componentes ★ y el patrón narrativo de §6.2. El **plan de ejecución** vive en `DESIGN_SYSTEM_PLAN.md`; esta sección define el *qué*.
 
 ### 6.1 Por qué
 
@@ -297,78 +297,26 @@ El agente **nunca genera componentes React**: solo fragmentos HTML con clases `i
 **Principios de diseño** (reglas que se verifican en la revisión):
 
 1. **Plano:** sin sombras ni degradados, sin excepciones (las barras proyectadas usan borde discontinuo, no rayado). La elevación se consigue con el tono de la superficie y bordes de 1 px.
-2. **Un solo acento (arcilla)**, reservado a la acción principal de la pantalla. En las infografías, que no tienen acciones, es además el color principal de los datos.
-3. **Serif para el cuerpo, sans para la UI.** Geist se reserva a controles, navegación, etiquetas y al titular declarativo.
-4. **Sin blancos puros ni colores fríos.** Todo el neutro sale de la familia marfil/slate.
+2. **Un acento azul** para la acción principal y la primera serie de datos. Las demás series usan colores categóricos que permiten distinguirlas.
+3. **Geist** para titulares, cuerpo, controles, navegación y etiquetas. Geist Mono se usa para código.
+4. **Superficies neutras.** El tema claro combina blanco y grises suaves. El tema oscuro usa grises cercanos al negro.
 5. **Cero colores literales fuera de los primitivos.** Los componentes solo usan tokens semánticos.
-6. **Contraste AA** (4.5:1 texto, 3:1 elementos grandes e iconos) comprobado por script en ambos temas. El gris nube (`cloud-medium`) no se usa para texto.
+6. **Contraste AA** (4.5:1 texto, 3:1 elementos grandes e iconos) comprobado por script en ambos temas.
 7. **Foco visible** (`:focus-visible`) y **enlaces con subrayado persistente.**
 8. **Responsive de 360 a 1280 px**, con titulares fluidos.
 9. **Los componentes de UI no llevan textos propios:** reciben cadenas por props y la i18n vive en la app (§4.5).
 
 **Tokens.** Dos capas: **primitivos**, que no cambian con el tema, y **semánticos**, que sí. Todo se define en JSON DTCG (`$value`, `$type`) y un script propio genera el CSS con custom properties `--ds-*`.
 
-**Primitivos de color:**
+**Color.** Los [primitivos](design-system/tokens/primitives.tokens.json) definen la paleta. Los archivos [claro](design-system/tokens/themes/light.tokens.json) y [oscuro](design-system/tokens/themes/dark.tokens.json) asignan esos valores a superficies, textos, controles y gráficos. Los componentes consumen roles semánticos, incluyendo el color de texto sobre cada relleno de datos.
 
-| Token | Valor | Token | Valor |
-| --- | --- | --- | --- |
-| `slate-dark` | `#141413` | `ivory-light` | `#faf9f5` |
-| `slate-medium` | `#3d3d3a` | `oat-warm` | `#e3dacc` |
-| `cloud-dark` | `#87867f` | `manilla` | `#f5e3c7` |
-| `cloud-medium` | `#b0aea5` | `clay` | `#d97757` |
-| `stone` | `#cccbc8` | `clay-deep` | `#c6613f` |
-| `ivory-medium` | `#f0eee6` | | |
+**Tipografía.** La [escala Paper](design-system/tokens/typography.tokens.json) define los roles con sus tamaños, pesos e interlineados. El generador emite variables `--ds-type-{rol}-*` y clases `.ds-type-{rol}`. Display y heading tienen tamaños fluidos con mínimos de 36 y 32 px.
 
-A ellos se suman los tonos derivados que haga falta (por ejemplo, un texto atenuado que cumpla AA), siempre justificados por el informe de contraste.
+**Forma, espacio y layout.** La base de espaciado es de 4 px. Los controles de texto y los botones tienen esquinas de 6 px, las tarjetas de 10 px y los badges tienen forma de píldora. El ancho máximo de página es 1280 px y el ancho máximo de prosa es 880 px.
 
-**Tokens semánticos** (cada tema debe definirlos todos; si falta uno, el build falla):
+**`emas.** Los valores `light`, `dark` y `auto` se aplican con `data-ds-theme` en el contenedor. `auto` sigue `prefers-color-scheme`. El documento usa claro cuando omite el atributo.
 
-| Token | Claro | Oscuro | Uso |
-| --- | --- | --- | --- |
-| `--ds-canvas` | `ivory-medium` | `slate-dark` | Fondo de página |
-| `--ds-surface` | `ivory-light` | derivado | Tarjetas y paneles |
-| `--ds-surface-feature` | `manilla` | derivado | Tarjeta destacada |
-| `--ds-surface-deep` | `oat-warm` | `slate-medium` | Paneles agrupados |
-| `--ds-surface-inverse` | `slate-dark` | `ivory-light` | Cierre de alto contraste (`ig-verdict`), pie |
-| `--ds-text` | `slate-dark` | `ivory-light` | Texto principal |
-| `--ds-text-muted` | derivado, AA | derivado, AA | Texto secundario |
-| `--ds-text-inverse` | `ivory-light` | `slate-dark` | Texto sobre `surface-inverse` |
-| `--ds-border` | `stone` | `slate-medium` | Bordes y divisores |
-| `--ds-border-strong` | `cloud-dark` | `cloud-dark` | Bordes de controles |
-| `--ds-accent` / `--ds-accent-hover` | `clay` / `clay-deep` | igual | Acción principal |
-| `--ds-on-accent` | `slate-dark` | `slate-dark` | Texto sobre el acento |
-| `--ds-focus-ring` | `slate-dark` | `ivory-light` | Anillo de foco |
-| `--ds-data-1…6` | `clay-deep`, `slate-dark`, `ochre`, `olive`, `taupe`, `sage` | `clay`, `ivory-light`, `ochre-light`, `olive-light`, `taupe-light`, `sage-light` | Series y categorías de gráficos (≥ 3:1 sobre canvas y surface en ambos temas, según el informe de contraste) |
-
-**Tipografía.** Roles definidos en JSON; el generador emite `--ds-type-{rol}-*` y una clase `.ds-type-{rol}`. Display y heading son **fluidos** (`clamp()`, mínimos propuestos 40 y 36 px, a validar a 360 px).
-
-| Rol | Familia | Tamaño / peso / interlineado | Uso |
-| --- | --- | --- | --- |
-| `display` | serif | 68 / 400 / 1.1 | Titular editorial |
-| `heading` | sans | 61 / 700 / 1.1 | Titular declarativo |
-| `subheading-serif` / `subheading-sans` | serif / sans | 24 / 400 / 1.4 · 24 / 600 / 1.3 | Subtítulos |
-| `title` | sans | 20 / 700 / 1.3 | Título de tarjeta |
-| `body` | serif | 20 / 400 / 1.4 | Cuerpo principal |
-| `body-lg` / `body-strong` / `body-sm` | serif | 18 / 400 · 18 / 600 · 14 / 400 | Cuerpo intermedio, énfasis, secundario |
-| `ui` / `ui-medium` / `ui-strong` | sans | 16 / 400 · 500 · 600 / 1.4 | Controles y botones |
-| `ui-sm` | sans | 15 / 400 / 1.4 | Navegación |
-| `ui-single` | sans | 15–16 / 400 / **1.0** | **Solo una línea** (botones, navegación) |
-| `caption` / `caption-medium` / `label` | sans | 12 / 400 · 500 / 1.4 · 12 / 400 / 1.25 | Pies, badges, etiquetas |
-| `code` | mono | 16 / 400 / 1.4 | Código |
-
-**Forma, espacio y layout.** Espaciado de base 4 px (4, 8, 12, 16, 24, 32, 76, 100). Radios 0, 8, 12, 16 y 24 px; por componente: tarjeta 24 px, botón relleno **solo con esquinas inferiores de 8 px** (las superiores a 0), botón con borde 12 px, badge y navegación 0. Ancho de página 1280 px; ancho de prosa de la infografía 880 px. Sin sombras.
-
-**Temas:** `light` y `dark`, más `auto` (sigue `prefers-color-scheme`). Se aplican con el atributo `data-ds-theme` en el contenedor raíz; sin atributo, tema claro. El **tema oscuro es derivado** (la referencia solo define el claro) y está **aprobado** (2026-10-30).
-
-**Fuentes** (autoalojadas, variables, subset `latin`, licencia OFL; sin recursos externos):
-
-| Rol | Familia | Archivo | Ejes |
-| --- | --- | --- | --- |
-| Serif | **Source Serif 4** | `source-serif-4-latin-opsz-wght.woff2` (122 KB) | `wght` 200–900, `opsz` 8–60 |
-| Sans | **Geist** | `geist-latin-wght.woff2` (29 KB) | `wght` 100–900 |
-| Mono | **Geist Mono** | `geist-mono-latin-wght.woff2` (23 KB) | `wght` 100–900 |
-
-Se sirven desde el mismo origen (`design-system/fonts/` → `public/fonts/`) y la **exportación** las incrusta en base64. Sin cursivas en v1. Pila de respaldo: `ui-serif, Georgia, serif` / `system-ui, sans-serif` / `ui-monospace, monospace`.
+**Fuentes.** Geist y Geist Mono son variables, autoalojadas y se sirven desde el mismo origen. Las exportaciones HTML las incrustan en base64.
 
 **Componentes de UI** (React, en `design-system/ui/`):
 
@@ -629,11 +577,11 @@ Todas las pantallas privadas llevan en la cabecera el **toggle ES/EN** y el men�
 | Formato | Fragmento HTML con un design system propio; exportación autocontenida |
 | Idioma de la UI | Español por defecto, con toggle a inglés (también en la vista compartida) |
 | Idioma de las infografías | Se generan en el idioma del texto original (con opción de forzar ES/EN) y se traducen solo bajo demanda |
-| Referencia visual | Estilo: editorial de papel cálido inspirado en una referencia externa, con fuentes y nombres de token propios. Estructura de los componentes `ig-*`: artifact *Los sacrificios ya están decididos* |
+| Referencia visual | Paper, con grises neutros, acento azul y Geist. Estructura de los componentes `ig-*`: artifact *Los sacrificios ya están decididos* |
 | Alcance del design system | Cubre la UI de la app **y** las infografías, con tokens, temas y fuentes compartidos y dos capas de componentes (React para la app; HTML+CSS `ig-*` para el agente). El agente nunca genera React |
-| Fuentes | Source Serif 4 (serif, cuerpo), Geist (sans, UI) y Geist Mono (código); variables, subset `latin`, autoalojadas |
+| Fuentes | Geist para texto y Geist Mono para código, variables y autoalojadas |
 | Tokens | JSON DTCG como fuente de verdad y script propio sin dependencias (`build-tokens.mjs`) que genera el CSS; prefijo `--ds-*`. Props de datos de infografía: `--ig-*` |
-| Color de datos | Arcilla como color principal de datos en las infografías (no tienen acciones), slate para lo neutro y paleta cálida categórica para el resto |
+| Color de datos | Azul como primera serie, grafito o gris claro como segunda y colores categóricos para las restantes |
 | Tema oscuro | Derivado (la referencia solo define el claro). **Aprobado por el propietario el 2026-10-30** sobre el catálogo `/design-system` |
 | Textos en el DS | Los componentes de UI no llevan textos propios: los reciben por props y la i18n vive en la app |
 | E2E | Playwright cuando se retome; **aplazado** al cerrar M1 (2026-10-30) |
@@ -644,7 +592,7 @@ Todas las pantallas privadas llevan en la cabecera el **toggle ES/EN** y el men�
 | Treemap | Un solo periodo por gráfico (C4); si hace falta comparar años, pequeños múltiplos en el futuro |
 | Catálogo de gráficos | `/charts` (un ejemplo por tipo); `/design-system` enlaza a él y muestra los ejemplos completos |
 | Orden de trabajo | Design system → frontend → agente, tras M0. El spike de importación del agente se hace al inicio de M3 para no descubrir el riesgo al final |
-| Color del DS | Dos capas: primitivos de color (familia marfil/slate/arcilla) y tokens semánticos por tema. Sustituye a las escalas de 10 pasos de azul/gris del borrador anterior |
+| Color del DS | Primitivos de color Paper y tokens semánticos para los temas claro y oscuro |
 
 ## 13. Preguntas abiertas
 

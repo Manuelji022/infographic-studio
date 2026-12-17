@@ -38,7 +38,7 @@ const copy = {
 };
 
 const variants = [
-  "display", "heading", "subheading-serif", "subheading-sans", "title",
+  "display", "heading", "subheading", "subheading-sans", "title",
   "body", "body-lg", "body-strong", "body-sm", "ui", "ui-medium",
   "ui-strong", "ui-sm", "caption", "caption-medium", "label", "code",
 ] as const;

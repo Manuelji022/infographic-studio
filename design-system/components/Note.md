@@ -20,9 +20,9 @@ Note de Geist adaptado a nuestra paleta. Sustituye a `Callout`.
 ## Variantes y estados
 - `default`: borde `--ds-border-strong`, icono de información.
 - `secondary`: neutra y atenuada.
-- `success`: borde e icono en oliva (`--ds-data-4`).
-- `warning`: borde e icono en ocre (`--ds-data-3`).
-- `error`: borde `--ds-danger`; icono y texto `--ds-danger-text`.
+- `success`: borde `--ds-success-border` e icono `--ds-success-text`.
+- `warning`: borde `--ds-warning-border` e icono `--ds-warning-text`.
+- `error`: borde `--ds-danger-border`, icono y texto `--ds-danger-text`.
 Solo el texto de `error` va en color; el resto usa `--ds-text` para mantener AA.
 
 ## Accesibilidad
@@ -33,7 +33,3 @@ estado: no añadas un botón de cierre ad hoc.
 ## Cuándo usarlo y cuándo no
 Una Note por concepto; no apiles varias en una tarjeta ni añadas un segundo botón junto a la acción. Para
 errores de sección o de ruta usa `ErrorMessage`; para validación de campo, el `error` de `Field`.
-
-## Estilo Paper
-
-Radio `--ds-paper-radius-lg` y texto `ui` (15/24). Los tonos success/warning/error usan los roles `success-*`, `warning-*` y `danger-*` (borde, icono y, en `fill`, el fondo `*-subtle`); en Studio los valores son idénticos a los anteriores. En Paper, `fill` default usa `--ds-control` y `secondary` usa `--ds-surface-deep`. Las reglas Paper usan `@scope` (de `data-ds-style="paper"` hasta un `data-ds-style="studio"` anidado), así que un subárbol Studio dentro de Paper conserva su aspecto.

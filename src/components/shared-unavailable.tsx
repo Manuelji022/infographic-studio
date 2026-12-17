@@ -7,7 +7,7 @@ export function SharedUnavailable({ messages }: { messages: Messages }) {
   return (
     <main className={styles.main}>
       <Card className={styles.card}>
-        <Text as="h1" variant="subheading-serif" className={styles.title}>
+        <Text as="h1" variant="subheading" className={styles.title}>
           {messages.sharedUnavailableTitle}
         </Text>
         <Text tone="muted" className={styles.body}>{messages.sharedUnavailableBody}</Text>

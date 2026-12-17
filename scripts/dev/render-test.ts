@@ -35,9 +35,18 @@ const iframe = buildDocument(fragment, { ...common, embed: true });
 check(
   "standalone fonts embedded",
   !standalone.includes("url(/fonts") &&
-    (standalone.match(/data:font\/woff2;base64,/g) ?? []).length === 3,
+    (standalone.match(/data:font\/woff2;base64,/g) ?? []).length === 2,
 );
 check("iframe fonts retained", iframe.includes("/fonts/") && !iframe.includes("data:font"));
+for (const [label, document] of [["standalone", standalone], ["iframe", iframe]] as const) {
+  check(
+    label + " uses Paper typography and palette",
+    document.includes("--ds-font-sans: Geist, system-ui, sans-serif;") &&
+      document.includes("--ds-color-light-brand-solid: #0090FF;") &&
+      document.includes("--ds-color-dark-page: #111111;") &&
+      !document.includes("Source Serif 4"),
+  );
+}
 check(
   "invalid options rejected",
   throws(() => buildDocument(fragment, { ...common, embed: false, locale: "xx" as "es" })) &&

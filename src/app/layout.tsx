@@ -3,7 +3,6 @@ import { cookies, headers } from "next/headers";
 import { AppHeaderShell } from "../components/app-header";
 import { getAuth } from "../lib/auth";
 import { LOCALE_COOKIE, THEME_COOKIE, parseLocale, parseTheme } from "../lib/locale";
-import { STYLE_COOKIE, parseStyle } from "../lib/style";
 import "./globals.css";
 
 export const instant = false;
@@ -15,11 +14,9 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   let locale = parseLocale(undefined);
-  let style = parseStyle(undefined);
   try {
     const cookieStore = await cookies();
     locale = parseLocale(cookieStore.get(LOCALE_COOKIE)?.value);
-    style = parseStyle(cookieStore.get(STYLE_COOKIE)?.value);
   } catch {
     // Fall back to the default locale if request cookies cannot be read.
   }
@@ -40,15 +37,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   }
 
   return (
-    <html lang={locale} data-ds-style={style} data-ds-theme={theme}>
+    <html lang={locale} data-ds-theme={theme}>
       <head>
-        <link
-          rel="preload"
-          href="/fonts/source-serif-4-latin-opsz-wght.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         <link
           rel="preload"
           href="/fonts/geist-latin-wght.woff2"
@@ -58,7 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body>
-        <AppHeaderShell locale={locale} style={style} theme={theme} user={user} />
+        <AppHeaderShell locale={locale} theme={theme} user={user} />
         {children}
       </body>
     </html>

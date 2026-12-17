@@ -97,6 +97,14 @@ const contrastPairs = [
     note: 'Action label on hovered accent fill.',
   },
   {
+    id: 'on-accent-active-on-accent-active',
+    foreground: 'on-accent-active',
+    background: 'accent-active',
+    minRatio: 4.5,
+    kind: 'TEXT',
+    note: 'Action label on pressed accent fill.',
+  },
+  {
     id: 'border-strong-on-canvas',
     foreground: 'border-strong',
     background: 'canvas',
@@ -136,6 +144,14 @@ const contrastPairs = [
     kind: 'NON-TEXT',
     note: 'Focus indicator on deep surface.',
   },
+  ...['canvas', 'surface'].map((background) => ({
+    id: 'accent-text-on-' + background,
+    foreground: 'accent-text',
+    background,
+    minRatio: 4.5,
+    kind: 'TEXT',
+    note: 'Accent text on the page or a raised surface.',
+  })),
   ...['canvas', 'surface'].map((background) => ({
     id: `danger-text-on-${background}`,
     foreground: 'danger-text',
@@ -203,13 +219,6 @@ const contrastPairs = [
   },
 ];
 
-const exceptions = {
-  light: {
-    'on-data-6-on-data-6':
-      'Never place text on data-6 in light theme; place its label outside or on --ds-surface.',
-  },
-};
-
 /** Convert an sRGB channel to its WCAG relative-luminance linear value. */
 function linearize(channel) {
   const normalized = channel / 255;
@@ -217,7 +226,7 @@ function linearize(channel) {
   return ((normalized + 0.055) / 1.055) ** 2.4;
 }
 
-/** Parse sRGB hex (including alpha) or the achromatic OKLCH Paper surfaces. */
+/** Parse sRGB hex (including alpha) or achromatic OKLCH. */
 function parseColor(color) {
   const neutral = /^oklch\(([\d.]+)% 0 0\)$/.exec(color);
   if (neutral) {
@@ -249,25 +258,23 @@ function contrastRatio(firstColor, secondColor, page) {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-function tokenColor(values, theme, token, style = 'studio') {
-  const prefix = style === 'studio' ? `themes.${theme}` : `styles.paper.${theme}.roles`;
-  const color = values[`${prefix}.${token}`];
+function tokenColor(values, theme, token) {
+  const color = values[`themes.${theme}.${token}`];
   if (typeof color !== 'string') {
     throw new Error(`themes.${theme}.${token}: expected a resolved hex color`);
   }
   return color;
 }
 
-function evaluateTheme(values, theme, style = 'studio') {
+function evaluateTheme(values, theme) {
   return contrastPairs.map((pair) => {
-    const foreground = tokenColor(values, theme, pair.foreground, style);
-    const background = tokenColor(values, theme, pair.background, style);
-    const ratio = contrastRatio(foreground, background, tokenColor(values, theme, 'surface', style));
+    const foreground = tokenColor(values, theme, pair.foreground);
+    const background = tokenColor(values, theme, pair.background);
+    const ratio = contrastRatio(foreground, background, tokenColor(values, theme, 'surface'));
     return {
       ...pair,
       ratio,
       passed: ratio >= pair.minRatio,
-      exception: exceptions[theme]?.[pair.id],
     };
   });
 }
@@ -282,8 +289,7 @@ function markdownTable(rows) {
     '| --- | --- | --- | --- | ---: | ---: | --- |',
   ];
   for (const row of rows) {
-    const result = row.exception ? `EXCEPCIÓN — ${row.exception}`
-      : row.passed ? 'PASS' : '**FAIL**';
+    const result = row.passed ? 'PASS' : '**FAIL**';
     table.push(
       `| ${row.id} | ${row.kind} | ${row.foreground} | ${row.background} `
         + `| ${formatRatio(row.ratio)}:1 | ${row.minRatio.toFixed(1)}:1 | ${result} |`,
@@ -294,9 +300,8 @@ function markdownTable(rows) {
 
 function reportContents(results) {
   const allRows = Object.values(results).flat();
-  const passed = allRows.filter((row) => row.passed && !row.exception).length;
-  const failed = allRows.filter((row) => !row.passed && !row.exception).length;
-  const excepted = allRows.filter((row) => row.exception).length;
+  const passed = allRows.filter((row) => row.passed).length;
+  const failed = allRows.filter((row) => !row.passed).length;
   const sections = [
     '# WCAG Contrast Report',
     '',
@@ -315,7 +320,6 @@ function reportContents(results) {
     `- Pairs evaluated: ${allRows.length}`,
     `- PASS: ${passed}`,
     `- FAIL: ${failed}`,
-    `- EXCEPCIÓN: ${excepted}`,
     '',
     '## Not tested, and why',
     '',
@@ -332,8 +336,7 @@ function printTable(results) {
   console.log('Theme | Pair | Ratio | Required | Result');
   for (const theme of ['light', 'dark']) {
     for (const row of results[theme]) {
-      const result = row.exception ? `EXCEPCIÓN (${row.ratio.toFixed(2)}:1)`
-        : row.passed ? 'PASS' : 'FAIL';
+      const result = row.passed ? 'PASS' : 'FAIL';
       console.log(
         `${theme} | ${row.id} | ${formatRatio(row.ratio)}:1 `
           + `| ${row.minRatio.toFixed(1)}:1 | ${result}`,
@@ -348,17 +351,11 @@ function main() {
     light: evaluateTheme(values, 'light'),
     dark: evaluateTheme(values, 'dark'),
   };
-  const paper = { light: evaluateTheme(values, 'light', 'paper'), dark: evaluateTheme(values, 'dark', 'paper') };
-  const allRows = [...Object.values(results).flat(), ...Object.values(paper).flat()];
-  const paperReport = ['## Paper', '', 'Alpha backgrounds are composited over Paper page; alpha foregrounds over the resulting background.', '',
-    ...['light', 'dark'].flatMap((theme) => [`### Paper ${theme}`, '', markdownTable(paper[theme]), ''])].join('\n');
+  const allRows = Object.values(results).flat();
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
-  fs.writeFileSync(reportPath, reportContents(results) + paperReport);
-  console.log('Studio');
+  fs.writeFileSync(reportPath, reportContents(results));
   printTable(results);
-  console.log('Paper');
-  printTable(paper);
-  if (allRows.some((row) => !row.passed && !row.exception)) process.exitCode = 1;
+  if (allRows.some((row) => !row.passed)) process.exitCode = 1;
 }
 
 try {

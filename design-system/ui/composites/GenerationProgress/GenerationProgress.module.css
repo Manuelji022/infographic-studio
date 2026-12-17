@@ -22,7 +22,6 @@
   bottom: 0;
   left: 11px;
   width: 1px;
-  background: var(--ds-border);
   content: "";
 }
 
@@ -81,9 +80,6 @@
   letter-spacing: var(--ds-type-ui-strong-tracking);
 }
 
-/* Paper style */
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .step:not(:last-child)::before {
-    background: var(--ds-border-strong);
-  }
+.step:not(:last-child)::before {
+  background: var(--ds-border-strong);
 }

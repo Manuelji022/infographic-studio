@@ -26,7 +26,7 @@ export function renderTreemap(spec: TreemapSpec, options: RenderOptions): string
         color = "ig-chart__highlight-soft";
       }
       if (item.emphasis) color = `ig-chart__${item.emphasis}`;
-      // Tiny yellow marks cannot meet the minimum eight-pixel mark size.
+      // Tiny highlighted marks cannot meet the minimum eight-pixel mark size.
       if (color.startsWith("ig-chart__highlight") &&
         Math.min(rect.w * width / 100, rect.h * height / 100) < 8) {
         color = "ig-chart__neutral";

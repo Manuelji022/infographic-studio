@@ -52,7 +52,7 @@ Salida abreviada de `renderChart(spec, { locale: "es" })`:
 ## Variantes y estados
 Los círculos tienen tamaño fijo en píxeles y siempre usan `ig-chart__s1`.
 Los destacados añaden `ig-chart__scatter-point--focus`: círculo mayor y anillo exterior.
-No usan amarillo. Se prueban derecha, izquierda, arriba y abajo del punto.
+Las marcas usan los colores de serie. Se prueban derecha, izquierda, arriba y abajo del punto.
 Se rechazan posiciones que cubran cualquier punto o una etiqueta ya colocada.
 Si no hay espacio, aparecen números separados con líneas guía y una lista
 `ig-chart__scatter-key` con «etiqueta: x / y», tanto en estrecho como en ancho si hace falta.

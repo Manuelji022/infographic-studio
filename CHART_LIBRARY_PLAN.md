@@ -1,5 +1,7 @@
 # Librería de gráficos — Plan de implementación (M1b)
 
+> Este plan documenta la implementación inicial. La identidad vigente es Paper. La [especificación](FUNCTIONAL_SPEC.md#6-design-system) y los [tokens](design-system/README.md) describen la paleta y la tipografía actuales.
+
 > Estado: **cerrado** · 2026-10-30 (Oleadas 0–3 hechas; M1b cerrado en `FUNCTIONAL_SPEC.md` §11). Contrato v1 congelado.
 > Para continuar: §11 (*Traspaso*) resume qué queda para M2 y M3 y las reglas de uso que necesitará la skill del agente.
 > Documento de trabajo para iterar los pasos y delegarlos. El *qué* vive en `FUNCTIONAL_SPEC.md` §6.5 (la spec manda); este plan es el *cómo*. Mismo formato y convenciones que `DESIGN_SYSTEM_PLAN.md`.

@@ -35,7 +35,7 @@ Tomados de la visión de producto (fin de semana) y de los principios del design
 3. **Un solo gesto contextual.** Seleccionar un bloque y pedir un cambio es *una* interacción, no un modo de edición aparte. Comentar y "Editar con IA" son lo mismo: una instrucción anclada a un bloque.
 4. **Sin pasos intermedios obligatorios.** Entrada → generación → infografía. Nada de pantallas de aprobación editorial.
 5. **Honestidad antes que invención.** Si una petición exige datos que no están en el texto, la app lo dice; nunca rellena.
-6. **Calma.** Mucho aire, bordes de 1 px, un único acento (arcilla) reservado a la acción principal de cada pantalla, sin sombras ni degradados.
+6. **Calma.** Mucho aire, bordes de 1 px, un único acento azul reservado a la acción principal de cada pantalla, sin sombras ni degradados.
 
 ---
 
@@ -88,7 +88,7 @@ Las secciones siguientes describen cada pantalla: propósito, layout, comportami
 
 **Propósito:** entrar con Google. Nada más.
 
-**Layout:** tarjeta centrada vertical y horizontalmente sobre `canvas`. Marca/nombre del producto en serif, una línea de descripción, botón "Continuar con Google". Pie discreto con el toggle ES/EN.
+**Layout:** tarjeta centrada vertical y horizontalmente sobre `canvas`. Marca/nombre del producto en Geist, una línea de descripción, botón "Continuar con Google". Pie discreto con el toggle ES/EN.
 
 **Estados**
 
@@ -115,7 +115,7 @@ Las secciones siguientes describen cada pantalla: propósito, layout, comportami
 │ ◈ Infographic Studio              Biblioteca    ES|EN   [◉]  │  ← AppHeader mínimo
 ├──────────────────────────────────────────────────────────────┤
 │                                                              │
-│            Pega un texto. Te devolvemos una infografía.      │  ← display serif, una línea
+│            Pega un texto. Te devolvemos una infografía.      │  ← display en Geist, una línea
 │                                                              │
 │   ┌──────────────────────────────────────────────────────┐   │
 │   │                                                      │   │
@@ -134,7 +134,7 @@ Las secciones siguientes describen cada pantalla: propósito, layout, comportami
 - **Textarea** grande y centrada (ancho de prosa ~880 px), foco automático al entrar. Placeholder explicativo.
 - **Selector de tipo de contenido**, pequeño, en la esquina inferior izquierda del contenedor. Opciones: **Auto** (por defecto), **Entrevista**, **Artículo**, **Estado financiero**. Cada opción lleva una descripción corta de una línea en el desplegable. La lista sale de una constante única para poder añadir tipos sin tocar el componente.
 - **Contador** de caracteres con aviso suave al superar ~30.000 (GEN-11); no bloquea.
-- **Botón Generar**: el único elemento con acento arcilla. Deshabilitado si el texto está vacío. Atajo `⌘/Ctrl + Enter`.
+- **Botón Generar**: el único elemento con acento azul. Deshabilitado si el texto está vacío. Atajo `⌘/Ctrl + Enter`.
 - **URL de origen (opcional):** único campo adicional. Se muestra como una acción discreta "Añadir URL de origen" junto al selector; al pulsarla se despliega una línea de `Input` dentro del contenedor. Se valida solo el formato; sirve para la fuente del pie (`ig-footer`) y los metadatos.
 - **No hay** campos de título, tema ni idioma. El **agente decide el título** (editable después en línea desde el espacio de trabajo) y **el idioma** (el del texto original, GEN-03). Cualquier cambio posterior, como traducir, se pide por el chat. Ver decisión D2.
 - **Ejemplos** (opcional, P1): debajo, 2–3 chips discretos "Probar con un ejemplo" que rellenan el textarea con un texto de muestra, útil para demos.
@@ -274,7 +274,7 @@ Desde la barra del espacio de trabajo o el menú de la tarjeta (`ShareDialog`, y
 
 **Cuándo:** ruta inexistente o infografía `/i/[id]` que no existe.
 
-**Layout:** centrado, mismo lenguaje que el login. Número "404" discreto en `heading`, una frase clara en serif ("No encontramos esta página."), y dos acciones: **Ir a Generar** (acento) y **Biblioteca** (outline). Si hay sesión, usa la cabecera de app; si no, la versión mínima.
+**Layout:** centrado, mismo lenguaje que el login. Número "404" discreto en `heading`, una frase clara en Geist ("No encontramos esta página."), y dos acciones: **Ir a Generar** (acento) y **Biblioteca** (outline). Si hay sesión, usa la cabecera de app; si no, la versión mínima.
 
 ### 4.9 Enlace compartido no disponible
 

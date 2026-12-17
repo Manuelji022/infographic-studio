@@ -1,18 +1,15 @@
 .skeleton {
-  background: var(--ds-surface-deep);
   opacity: 0.65;
 }
 
 .text {
   width: var(--ds-skeleton-width, 100%);
   height: var(--ds-skeleton-height, var(--ds-spacing-16));
-  border-radius: var(--ds-radius-lg);
 }
 
 .block {
   width: var(--ds-skeleton-width, 100%);
   height: var(--ds-skeleton-height, var(--ds-spacing-76));
-  border-radius: var(--ds-radius-lg);
 }
 
 .circle {
@@ -21,18 +18,16 @@
   border-radius: 50%;
 }
 
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .skeleton {
-    background: var(--ds-control);
-  }
+.skeleton {
+  background: var(--ds-control);
+}
 
-  :scope .text {
-    border-radius: var(--ds-paper-radius-sm);
-  }
+.text {
+  border-radius: var(--ds-radius-sm);
+}
 
-  :scope .block {
-    border-radius: var(--ds-paper-radius-lg);
-  }
+.block {
+  border-radius: var(--ds-radius-lg);
 }
 
 @media (prefers-reduced-motion: no-preference) {

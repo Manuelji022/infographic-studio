@@ -9,7 +9,6 @@
   min-height: 44px;
   padding: 0 var(--ds-spacing-12);
   border: 1px solid var(--ds-border-strong);
-  border-radius: var(--ds-radius-nav);
   background: var(--ds-surface);
   color: var(--ds-text);
   cursor: pointer;
@@ -31,7 +30,6 @@
   max-width: calc(100vw - 2 * var(--ds-spacing-16));
   padding: var(--ds-spacing-8);
   border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
   background: var(--ds-surface-overlay);
   color: var(--ds-text);
   position: fixed;
@@ -50,7 +48,6 @@
   color: var(--ds-text-muted);
 }
 
-
 .items {
   margin: var(--ds-spacing-4) 0 0;
   padding: 0;
@@ -62,9 +59,7 @@
   align-items: center;
   box-sizing: border-box;
   min-height: 44px;
-  padding: var(--ds-spacing-8) var(--ds-spacing-16);
   border: 0;
-  border-radius: var(--ds-radius-nav);
   background: transparent;
   color: inherit;
   text-align: left;
@@ -93,27 +88,25 @@
   }
 }
 
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .trigger {
-    border-color: var(--ds-border);
-    border-radius: var(--ds-paper-radius-lg);
-  }
+.trigger {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
 
-  :scope .panel {
-    border-radius: var(--ds-paper-radius-lg);
-  }
+.panel {
+  border-radius: var(--ds-radius-lg);
+}
 
-  :scope .header {
-    margin-bottom: var(--ds-spacing-4);
-    border-bottom: 1px solid var(--ds-border);
-  }
+.header {
+  margin-bottom: var(--ds-spacing-4);
+  border-bottom: 1px solid var(--ds-border);
+}
 
-  :scope .items {
-    margin-top: 0;
-  }
+.items {
+  margin-top: 0;
+}
 
-  :scope .item {
-    padding: 14px var(--ds-spacing-16);
-    border-radius: 0;
-  }
+.item {
+  padding: 14px var(--ds-spacing-16);
+  border-radius: 0;
 }

@@ -18,7 +18,7 @@ Acción nativa de formulario con variantes visuales y tamaños consistentes.
 
 ## Variantes y estados
 
-Todas comparten radio (`--ds-radius-lg`) y altura mínima de 44 px (36 px en `sm`). `accent`: relleno clay. `ivory`: superficie con borde `--ds-border-strong`, visible sobre cualquier fondo. `outline`: transparente con borde `--ds-text`. `ghost`: sin borde, fondo `--ds-surface-deep` al pasar el cursor. Tamaños md y sm; estado deshabilitado nativo.
+Radio de 6 px y altura mínima de 44 px (36 px en `sm`). `accent` usa el relleno azul, `ivory` usa la superficie de control, `outline` usa borde fuerte y `ghost` usa fondo transparente. Tamaños md y sm; estado deshabilitado nativo.
 
 ## Accesibilidad
 
@@ -30,7 +30,3 @@ anillo visible; el estado deshabilitado usa `disabled` y cambia visualmente.
 Úsalo para ejecutar acciones. Reserva accent a una única acción principal.
 Usa `tone="inverse"` en outline y ghost sobre superficies oscuras. Para
 navegación usa un enlace, no un botón.
-
-## Estilo Paper
-
-Radio `--ds-paper-radius-md`, etiqueta 15 px medium (`ui-medium`). `accent` usa el relleno de marca; `ivory` usa `--ds-control` con borde `--ds-border`; `outline` usa borde `--ds-border-strong`; hover de ivory, outline y ghost con `--ds-control-hover`. Deshabilitado: `--ds-control` sobre `--ds-surface` con texto `--ds-text-disabled` y sin borde. `tone="inverse"` no cambia. La variante danger del frame Paper no existe en la API y queda fuera. Las reglas Paper usan `@scope` (de `data-ds-style="paper"` hasta un `data-ds-style="studio"` anidado), así que un subárbol Studio dentro de Paper conserva su aspecto.

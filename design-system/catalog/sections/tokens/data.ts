@@ -41,7 +41,7 @@ export const typography = typographyJson as Record<string, TypographyToken>;
 export const semantic = themeJson as TokenGroup;
 export const spacingKeys = ["4", "8", "12", "16", "24", "32", "76", "100"];
 export const radiusKeys = ["none", "lg", "xl", "2xl", "3xl"];
-export const fontKeys = ["serif", "sans", "mono"] as const;
+export const fontKeys = ["sans", "mono"] as const;
 
 export function keysOf(group: TokenGroup, prefix = ""): string[] {
   return Object.entries(group).flatMap(([key, token]) => {

@@ -4,17 +4,12 @@
   margin: auto; /* a global `* { margin: 0 }` reset would pin the dialog top-left */
   padding: 0;
   border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-card);
   background: var(--ds-surface-overlay);
   color: var(--ds-text);
 }
 
 .dialog::backdrop {
   background: color-mix(in srgb, var(--ds-text) 40%, transparent);
-}
-
-.panel {
-  padding: var(--ds-card-padding);
 }
 
 .header {
@@ -36,12 +31,10 @@
   margin-top: var(--ds-spacing-24);
 }
 
-@scope (:global([data-ds-style="paper"])) to (:global([data-ds-style="studio"])) {
-  :scope .dialog {
-    border-radius: var(--ds-paper-radius-5xl);
-  }
+.dialog {
+  border-radius: var(--ds-radius-xl);
+}
 
-  :scope .panel {
-    padding: var(--ds-spacing-32);
-  }
+.panel {
+  padding: var(--ds-spacing-24);
 }
